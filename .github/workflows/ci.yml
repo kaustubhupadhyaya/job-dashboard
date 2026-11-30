@@ -21,7 +21,7 @@ jobs:
         run: |
           python -m dashboard.server > server.log 2>&1 &
           for i in $(seq 1 30); do
-            if curl -fsS http://127.0.0.1:8787/api/boards > boards.json; then
+            if curl -fsS http://127.0.0.1:8787/api/boards > api_boards.json; then
               break
             fi
             sleep 1
@@ -33,7 +33,7 @@ jobs:
           python - <<'PY'
           import json
           from pathlib import Path
-          data = json.loads(Path("boards.json").read_text())
+          data = json.loads(Path("api_boards.json").read_text())
           assert data["boards"], "no demo boards"
           assert all("id" in b for b in data["boards"])
           print(f"{len(data['boards'])} demo boards returned")
