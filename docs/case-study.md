@@ -6,7 +6,7 @@ This is the system-level view of the public job automation suite. It covers four
 - [`instahyre-autoapply`](https://github.com/kaustubhupadhyaya/instahyre-autoapply) for Instahyre
 - [`linkedin-autoapply-public`](https://github.com/kaustubhupadhyaya/linkedin-autoapply-public) for LinkedIn
 - [`gulf-autoapply`](https://github.com/kaustubhupadhyaya/gulf-autoapply) for NaukriGulf and employer ATS forms
-- [`job-dashboard`](https://github.com/kaustubhupadhyaya/job-dashboard) for the read-only board
+- [`job-dashboard`](https://github.com/kaustubhupadhyaya/naukri-linkedin-instahyre-auto-apply-bot-dashboard) for the read-only board
 
 The appliers never import each other. They share a file contract and a few habits: dry run first, saved rows as proof, explicit stop codes, and no success claim without the site's own confirmation.
 
@@ -31,7 +31,7 @@ The dashboard is the only shared component, and it is read-only. It never applie
 
 ## The board registry is the seam
 
-The dashboard can show any applier without importing its code. [`docs/boards.md`](https://github.com/kaustubhupadhyaya/job-dashboard/blob/main/docs/boards.md) defines the contract and `dashboard/boards.py` implements it.
+The dashboard can show any applier without importing its code. [`docs/boards.md`](https://github.com/kaustubhupadhyaya/naukri-linkedin-instahyre-auto-apply-bot-dashboard/blob/main/docs/boards.md) defines the contract and `dashboard/boards.py` implements it.
 
 `boards.json` is a machine-specific, git-ignored file. Each entry has:
 
@@ -87,7 +87,7 @@ start=04:00
 end=10:00
 ```
 
-`window_info()` in [`dashboard/collect.py`](https://github.com/kaustubhupadhyaya/job-dashboard/blob/main/dashboard/collect.py) parses those two lines, treats them as IST, and handles a window that crosses midnight. When the current time is outside the window, `/api/status` changes rows that would otherwise read "applying", "failing", "stalled", "stopped", or "waiting" to "resting", with the schedule in the detail. A quiet board outside the window is a scheduled rest, not a failure. The dashboard also starts its silence clock at the window opening, so the gap before 04:00 does not count as a stall.
+`window_info()` in [`dashboard/collect.py`](https://github.com/kaustubhupadhyaya/naukri-linkedin-instahyre-auto-apply-bot-dashboard/blob/main/dashboard/collect.py) parses those two lines, treats them as IST, and handles a window that crosses midnight. When the current time is outside the window, `/api/status` changes rows that would otherwise read "applying", "failing", "stalled", "stopped", or "waiting" to "resting", with the schedule in the detail. A quiet board outside the window is a scheduled rest, not a failure. The dashboard also starts its silence clock at the window opening, so the gap before 04:00 does not count as a stall.
 
 The control side has four parts:
 
@@ -98,7 +98,7 @@ The control side has four parts:
 
 The window file, the scheduled tasks, and the pause tool are not in the five public repositories. The value 04:00 to 10:00 and the start/close behaviour are verified on this machine, not from a fresh clone.
 
-There is one public inconsistency. [`portal_kit/site_guard.py`](https://github.com/kaustubhupadhyaya/job-dashboard/blob/main/portal_kit/site_guard.py) sets the earliest start for every Gulf tool to 10:00, so a new Gulf browser is refused before 10:00. That would leave no room for a Gulf run inside a 04:00-to-10:00 window. The public repositories do not reconcile the two rules. Treat the Gulf start gate and the all-applier window as separate, verified only where their own files say so.
+There is one public inconsistency. [`portal_kit/site_guard.py`](https://github.com/kaustubhupadhyaya/naukri-linkedin-instahyre-auto-apply-bot-dashboard/blob/main/portal_kit/site_guard.py) sets the earliest start for every Gulf tool to 10:00, so a new Gulf browser is refused before 10:00. That would leave no room for a Gulf run inside a 04:00-to-10:00 window. The public repositories do not reconcile the two rules. Treat the Gulf start gate and the all-applier window as separate, verified only where their own files say so.
 
 ## Telemetry, watchdogs, deduplication, and failure handling
 
@@ -182,10 +182,10 @@ The point is to stop in a state a human can read, not to keep clicking. A wall, 
 
 ## Public sources
 
-- [job-dashboard](https://github.com/kaustubhupadhyaya/job-dashboard)
-- [job-dashboard board contract](https://github.com/kaustubhupadhyaya/job-dashboard/blob/main/docs/boards.md)
-- [job-dashboard collector](https://github.com/kaustubhupadhyaya/job-dashboard/blob/main/dashboard/collect.py)
-- [job-dashboard Gulf guard](https://github.com/kaustubhupadhyaya/job-dashboard/blob/main/portal_kit/site_guard.py)
+- [job-dashboard](https://github.com/kaustubhupadhyaya/naukri-linkedin-instahyre-auto-apply-bot-dashboard)
+- [job-dashboard board contract](https://github.com/kaustubhupadhyaya/naukri-linkedin-instahyre-auto-apply-bot-dashboard/blob/main/docs/boards.md)
+- [job-dashboard collector](https://github.com/kaustubhupadhyaya/naukri-linkedin-instahyre-auto-apply-bot-dashboard/blob/main/dashboard/collect.py)
+- [job-dashboard Gulf guard](https://github.com/kaustubhupadhyaya/naukri-linkedin-instahyre-auto-apply-bot-dashboard/blob/main/portal_kit/site_guard.py)
 - [naukri-autoapply](https://github.com/kaustubhupadhyaya/naukri-autoapply)
 - [naukri-autoapply unattended runner](https://github.com/kaustubhupadhyaya/naukri-autoapply/blob/main/run_naukri_unattended.py)
 - [naukri-autoapply structural faults](https://github.com/kaustubhupadhyaya/naukri-autoapply/blob/main/STRUCTURAL_FAULTS.md)

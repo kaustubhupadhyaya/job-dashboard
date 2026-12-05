@@ -1,4 +1,4 @@
-# job-dashboard
+# naukri-linkedin-instahyre-auto-apply-bot-dashboard
 
 A local, read-only dashboard for job-application bots. It reads the files each bot already writes (status JSON, application logs, SQLite databases, logs) and serves a board on `127.0.0.1`. Nothing here applies to a job, starts a browser, or edits a bot.
 
